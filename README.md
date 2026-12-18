@@ -4,7 +4,7 @@ A morning dashboard for the October 1–30, 2026 service usage snapshot. Start w
 
 ## Run
 
-From the repository root with Node.js 20 or newer, run `npm start` and open [the dashboard](http://127.0.0.1:3000). No installation, build, database or credentials required. Set PORT to change the port. Run `npm test` for the four Node tests.
+From the repository root with Node.js 20 or newer, run `npm start` and open [the dashboard](http://127.0.0.1:3000). No installation, build, database or credentials required. Set PORT to change the port. Run `npm test` for the five Node tests.
 
 ## How it works
 
@@ -28,7 +28,7 @@ The input has 241 rows. The dashboard uses 239 of 240 expected service days, wit
 Before accepting more snapshots, I would add a service registry with stable IDs and an expected reporting calendar. This would let the importer validate names and detect dates missing across every service. The current implementation assumes a trusted, fixed-format file with at least one record per day.
 
 Built with Codex. Verified the API response, rendered summary and alert in headless Chrome, and tested the data handling with Node.
- 
+
 ## Vercel
 
 Vercel serves the public directory and runs api/usage.js as a Node.js function. The local server uses the same handler. Import the repository root with the Other framework preset. No build command is needed.

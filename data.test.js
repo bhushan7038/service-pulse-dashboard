@@ -33,3 +33,15 @@ test('search deteriorates and incomplete windows are skipped',()=>{
   assert.equal(change(search,days.slice(-13)),null)
   assert.equal(change(rows.filter(r=>r.service==='web-gateway'),days),null)
 })
+
+test('usage endpoint returns cleaned JSON over HTTP', async t => {
+  const {createServer} = await import('node:http')
+  const {default:usage} = await import('./api/usage.js')
+  const server = createServer(usage)
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+  t.after(() => server.close())
+  const response = await fetch('http://127.0.0.1:' + server.address().port + '/api/usage')
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('content-type'), /^application\/json/)
+  assert.deepEqual(await response.json(), {rows, issues})
+})
