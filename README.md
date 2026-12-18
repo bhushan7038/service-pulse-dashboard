@@ -28,3 +28,7 @@ The input has 241 rows. The dashboard uses 239 of 240 expected service days, wit
 Before accepting more snapshots, I would add a service registry with stable IDs and an expected reporting calendar. This would let the importer validate names and detect dates missing across every service. The current implementation assumes a trusted, fixed-format file with at least one record per day.
 
 Built with Codex. Verified the API response, rendered summary and alert in headless Chrome, and tested the data handling with Node.
+ 
+## Vercel
+
+Vercel serves the public directory and runs api/usage.js as a Node.js function. The local server uses the same handler. Import the repository root with the Other framework preset. No build command is needed.
