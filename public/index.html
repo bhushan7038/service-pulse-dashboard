@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse · Service overview</title>
+<link rel="stylesheet" href="/style.css">
+<header><div><svg width="33" height="28" viewBox="0 0 33 28" aria-hidden="true"><path d="M1 15H9L14 3L20 25L25 15H32" stroke="#52e6bf" stroke-width="3" fill="none"/></svg>Pulse <small>Operations</small><span id="snapshot"></span></div></header>
+<main>
+<h1>Service overview</h1>
+<form id="filters">
+<label>Service<select id="service"><option value="">All services</option></select></label>
+<label>Search<input type="search" placeholder="Find a service" id="query"></label>
+<label>From<input type="date" id="start"></label>
+<label>Through<input type="date" id="end"></label>
+<button type="reset">Reset</button>
+</form>
+<div id="content" aria-live="polite">Loading usage…</div>
+</main>
+<script type="module" src="/app.js"></script>
+</html>

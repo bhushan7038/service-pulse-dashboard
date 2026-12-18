@@ -1,0 +1,36 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {clean,totals,change} from './public/data.js'
+
+const {rows,issues} = clean(JSON.parse(readFileSync('demo.json')))
+const days = [...new Set(rows.map(r=>r.date))].sort()
+
+test('snapshot has unique service days and preserves the router gap',()=>{
+  assert.equal(rows.length,239)
+  assert.equal(new Set(rows.map(r=>r.service+r.date)).size,239)
+  assert.equal(issues.length,5)
+  assert.equal(rows.filter(r=>r.p95_ms==null).length,1)
+  assert.equal(rows.find(r=>r.date==='2026-10-19' && r.service==='checkout').requests,45700)
+  assert.ok(!rows.some(r=>r.date==='2026-10-19' && r.service==='router'))
+})
+
+test('invalid price does not discard traffic or imply free usage',()=>{
+  const day = totals(rows.filter(r=>r.service==='search' && r.date==='2026-10-09'))
+  assert.equal(day.spend,null)
+  assert.equal(day.requests,62700)
+  assert.equal(totals(rows).spend,9283)
+})
+
+test('rate is weighted by requests',()=>{
+  assert.equal(totals([{errors:1,requests:1},{errors:0,requests:99}]).rate,1)
+  assert.equal(totals([]).rate,null)
+})
+
+test('search deteriorates and incomplete windows are skipped',()=>{
+  const search = rows.filter(r=>r.service==='search')
+  assert.ok(change(search,days).delta>1)
+  assert.equal(change(search,days.slice(-13)),null)
+  assert.equal(change(rows.filter(r=>r.service==='router'),days),null)
+})
+
