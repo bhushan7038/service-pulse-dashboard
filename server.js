@@ -1,9 +1,9 @@
 import {createServer} from 'node:http'
-import {readFileSync, existsSync} from 'node:fs'
+import {readFileSync} from 'node:fs'
 import {clean} from './public/data.js'
 
 const read = path => readFileSync(new URL(path, import.meta.url))
-const data = JSON.stringify(clean(JSON.parse(read(existsSync(new URL('./usage.json', import.meta.url)) ? './usage.json' : './demo.json'))))
+const data = JSON.stringify(clean(JSON.parse(read('./usage.json'))))
 const routes = new Map([
   ['/api/usage', ['application/json', data]],
   ['/', ['text/html', read('./public/index.html')]],
@@ -18,4 +18,3 @@ createServer((req,res) => {
   res.writeHead(200, {'Content-Type':route[0] + '; charset=utf-8'})
   res.end(route[1])
 }).listen(port,'127.0.0.1', () => console.log('http://127.0.0.1:' + port))
-
